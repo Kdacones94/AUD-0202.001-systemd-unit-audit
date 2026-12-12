@@ -1,0 +1,22 @@
+[Unit]
+Description=AUD-0202.001 Audits active and enabled states of target systemd units and exits with monitoring status codes.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+SyslogIdentifier=AUD-0202.001
+EnvironmentFile=-/etc/default/AUD-0202.001-systemd-unit-audit
+ExecStart=/usr/local/sbin/AUD-0202.001-systemd-unit-audit.sh
+User=root
+Group=root
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/run/systemd /var/log/AUD-0202.001 /var/lib/AUD-0202.001
+NoNewPrivileges=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target

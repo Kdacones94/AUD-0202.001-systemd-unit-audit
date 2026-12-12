@@ -1,0 +1,19 @@
+{
+  "id": "AUD-0202.001",
+  "name": "systemd-unit-audit",
+  "submodule_dir": "submodules/AUD-0202.001-systemd-unit-audit",
+  "repository": "https://github.com/Kdacones94/AUD-0202.001-systemd-unit-audit.git",
+  "superproject": "https://github.com/Kdacones94/Debian-Systemd-Example-Services.git",
+  "category": "Boot & Init (systemd)",
+  "action": "Audit",
+  "subsystem": "02",
+  "task": "02",
+  "variant": "001",
+  "dependencies": [
+    "systemd",
+    "coreutils"
+  ],
+  "os": "Debian 13 (Trixie)",
+  "version": "1.0.0",
+  "safe_dry_run": true
+}

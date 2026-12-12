@@ -1,0 +1,10 @@
+[Unit]
+Description=Timer for AUD-0202.001-systemd-unit-audit
+
+[Timer]
+OnCalendar=*:0/15:00
+RandomizedDelaySec=60
+Persistent=true
+
+[Install]
+WantedBy=timers.target
