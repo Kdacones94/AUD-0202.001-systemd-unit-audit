@@ -7,12 +7,13 @@
 # Description: Audits active and enabled states of target systemd units and exits with monitoring status codes.
 # Safe-DryRun: Yes (--dry-run supported)
 
-set -euo pipefail
+set -Eeuo pipefail
 IFS=$'\n\t'
 
 # --- Readonly Variables ---
 readonly SCRIPT_ID="AUD-0202.001"
 readonly ENV_FILE="/etc/default/AUD-0202.001-systemd-unit-audit"
+# shellcheck disable=SC2034 # Metadata constant retained for package inventory
 readonly REQUIRED_PACKAGES=(systemd coreutils)
 
 # --- Global Variables ---
@@ -91,7 +92,9 @@ main() {
             unhealthy=$((unhealthy + 1))
         fi
     done
-    (( unhealthy > 0 )) && exit 1
+    if (( unhealthy > 0 )); then
+        exit 1
+    fi
 }
 
 main "$@"
